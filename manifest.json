@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Gutenberg Text Replacer",
+  "version": "2.0",
+  "description": "Find and replace text in WordPress Gutenberg via the block editor API. Works with Kadence Blocks, Spectra, and all core blocks.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Gutenberg Text Replacer"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/wp-admin/post.php*",
+        "*://*/wp-admin/post-new.php*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
